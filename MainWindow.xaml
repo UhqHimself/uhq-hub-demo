@@ -1,77 +1,72 @@
 <Window x:Class="uhqHubDemo.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="uhq Hub External"
-        Width="430" Height="510"
-        WindowStyle="None"
-        AllowsTransparency="True"
-        Background="Transparent"
-        ResizeMode="NoResize"
-        ShowInTaskbar="False"
-        ShowActivated="False"
-        Topmost="True">
+        Title="uhq Hub External" Width="500" Height="560"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        ResizeMode="NoResize" ShowInTaskbar="False" ShowActivated="False" Topmost="True">
     <Window.Resources>
-        <SolidColorBrush x:Key="Panel" Color="#FF11131B"/>
-        <SolidColorBrush x:Key="Panel2" Color="#FF191C27"/>
-        <SolidColorBrush x:Key="Line" Color="#FF292D3A"/>
-        <SolidColorBrush x:Key="Accent" Color="#FFB68CFF"/>
+        <SolidColorBrush x:Key="Surface" Color="#FF101411"/>
+        <SolidColorBrush x:Key="Panel" Color="#FF171D19"/>
+        <SolidColorBrush x:Key="PanelHover" Color="#FF202A23"/>
+        <SolidColorBrush x:Key="Stroke" Color="#FF2D3930"/>
+        <SolidColorBrush x:Key="Accent" Color="#FF9BE3B0"/>
+        <SolidColorBrush x:Key="Muted" Color="#FF89968C"/>
+        <Style x:Key="Hint" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+            <Setter Property="FontSize" Value="10"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+        <Style x:Key="SectionTitle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#FFDCE8DE"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+        </Style>
+        <Style TargetType="CheckBox">
+            <Setter Property="Foreground" Value="#FFDCE5DE"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Margin" Value="0,7,0,7"/>
+        </Style>
         <Style x:Key="ActionButton" TargetType="Button">
-            <Setter Property="Foreground" Value="#FFF7F4FF"/>
-            <Setter Property="Background" Value="#FF252033"/>
-            <Setter Property="BorderBrush" Value="#FF403653"/>
+            <Setter Property="Foreground" Value="#FFEAF5EC"/>
+            <Setter Property="Background" Value="#FF26352B"/>
+            <Setter Property="BorderBrush" Value="#FF3C5744"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="Padding" Value="12,8"/>
-            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="FontSize" Value="10"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="7" Padding="{TemplateBinding Padding}">
+                        <Border x:Name="ButtonBorder" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="7" Padding="{TemplateBinding Padding}">
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
                         <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#FF352B49"/></Trigger>
-                            <Trigger Property="IsPressed" Value="True"><Setter Property="Background" Value="#FF1C1928"/></Trigger>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="ButtonBorder" Property="Background" Value="#FF344A3A"/></Trigger>
+                            <Trigger Property="IsPressed" Value="True"><Setter TargetName="ButtonBorder" Property="Background" Value="#FF1C2920"/></Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
         </Style>
-        <Style x:Key="SectionTitle" TargetType="TextBlock">
-            <Setter Property="Foreground" Value="#FFECE8F5"/>
-            <Setter Property="FontSize" Value="12"/>
-            <Setter Property="FontWeight" Value="SemiBold"/>
-        </Style>
-        <Style x:Key="Hint" TargetType="TextBlock">
-            <Setter Property="Foreground" Value="#FF85899A"/>
-            <Setter Property="FontSize" Value="10"/>
-            <Setter Property="TextWrapping" Value="Wrap"/>
-        </Style>
-        <Style TargetType="CheckBox">
-            <Setter Property="Foreground" Value="#FFE5E1ED"/>
-            <Setter Property="FontSize" Value="11"/>
-            <Setter Property="Margin" Value="0,5,0,5"/>
-        </Style>
         <Style TargetType="TabItem">
-            <Setter Property="Foreground" Value="#FF9699AA"/>
-            <Setter Property="Background" Value="Transparent"/>
-            <Setter Property="Padding" Value="15,9"/>
-            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Foreground" Value="#FF8D9B90"/>
+            <Setter Property="Padding" Value="15,10"/>
+            <Setter Property="FontSize" Value="10"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="TabItem">
-                        <Border x:Name="TabBorder" Background="Transparent" CornerRadius="6" Padding="{TemplateBinding Padding}" Margin="0,0,5,0">
+                        <Border x:Name="TabSurface" Background="Transparent" BorderBrush="Transparent" BorderThickness="0,0,0,2" Padding="{TemplateBinding Padding}" Margin="0,0,5,0">
                             <ContentPresenter ContentSource="Header" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsSelected" Value="True">
-                                <Setter TargetName="TabBorder" Property="Background" Value="#FF292438"/>
-                                <Setter Property="Foreground" Value="#FFD6BCFF"/>
+                                <Setter TargetName="TabSurface" Property="Background" Value="#FF1B2820"/>
+                                <Setter TargetName="TabSurface" Property="BorderBrush" Value="#FF9BE3B0"/>
+                                <Setter Property="Foreground" Value="#FFB9F0C5"/>
                             </Trigger>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="TabBorder" Property="Background" Value="#FF211F2D"/>
-                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="TabSurface" Property="Background" Value="#FF202A23"/></Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
                 </Setter.Value>
@@ -79,7 +74,7 @@
         </Style>
     </Window.Resources>
 
-    <Border CornerRadius="13" Background="#F20D0F16" BorderBrush="#FF383144" BorderThickness="1" Padding="15">
+    <Border Background="#F20D120F" BorderBrush="#FF344238" BorderThickness="1" CornerRadius="13" Padding="15">
         <Grid>
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
@@ -91,113 +86,125 @@
             <Grid MouseLeftButtonDown="Header_MouseLeftButtonDown" Cursor="SizeAll">
                 <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <Border Width="27" Height="27" CornerRadius="8" Background="#FF292238" Margin="0,0,9,0">
-                        <TextBlock Text="u" Foreground="#FFD0B1FF" FontSize="17" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    <Border Width="34" Height="34" CornerRadius="9" Background="#FF203529" BorderBrush="#FF45634D" BorderThickness="1" Margin="0,0,10,0">
+                        <TextBlock Text="u" Foreground="#FFB9F0C5" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>
                     <StackPanel>
                         <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="uhq" Foreground="#FFF5F1FA" FontSize="16" FontWeight="Bold"/>
-                            <TextBlock Text="  HUB" Foreground="#FFC5A5FF" FontSize="16" FontWeight="Bold"/>
+                            <TextBlock Text="uhq" Foreground="#FFF0F5F0" FontSize="17" FontWeight="Bold"/>
+                            <TextBlock Text=" HUB" Foreground="#FF9BE3B0" FontSize="17" FontWeight="Bold"/>
                         </StackPanel>
-                        <TextBlock Text="EXTERNAL  /  COMPANION" Foreground="#FF777B8D" FontSize="8" FontWeight="Bold" Margin="1,1,0,0"/>
+                        <TextBlock Text="EXTERNAL  /  DESKTOP COMPANION" Foreground="#FF829087" FontSize="8" FontWeight="Bold" Margin="1,1,0,0"/>
                     </StackPanel>
                 </StackPanel>
-                <Button Grid.Column="1" Content="×" Width="27" Height="25" Padding="0" Style="{StaticResource ActionButton}" Click="Exit_Click"/>
+                <Button Grid.Column="1" Content="×" Width="29" Height="27" Padding="0" Style="{StaticResource ActionButton}" Click="Exit_Click"/>
             </Grid>
 
-            <Border Grid.Row="1" Background="#FF171923" BorderBrush="#FF292D3A" BorderThickness="1" CornerRadius="8" Padding="10" Margin="0,13,0,12">
+            <Border Grid.Row="1" Background="#FF171F19" BorderBrush="#FF304034" BorderThickness="1" CornerRadius="8" Padding="10" Margin="0,14,0,13">
                 <Grid>
                     <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                    <Ellipse x:Name="ConnectionDot" Width="8" Height="8" Fill="#FFFFB45E" VerticalAlignment="Center" Margin="0,0,9,0"/>
+                    <Ellipse x:Name="ConnectionDot" Width="8" Height="8" Fill="#FFE0B36A" VerticalAlignment="Center" Margin="0,0,9,0"/>
                     <StackPanel Grid.Column="1">
-                        <TextBlock x:Name="ConnectionTitle" Text="Looking for Roblox..." Foreground="#FFF1EDF7" FontSize="11" FontWeight="SemiBold"/>
-                        <TextBlock x:Name="ConnectionDetail" Text="Open the Roblox desktop app to position the overlay." Foreground="#FF9296A7" FontSize="9" Margin="0,2,0,0"/>
+                        <TextBlock x:Name="ConnectionTitle" Text="Looking for Roblox..." Foreground="#FFE7EFE8" FontSize="11" FontWeight="SemiBold"/>
+                        <TextBlock x:Name="ConnectionDetail" Text="Open Roblox Player to attach the desktop panel." Foreground="#FF8D9A90" FontSize="9" Margin="0,2,0,0"/>
                     </StackPanel>
-                    <TextBlock Grid.Column="2" Text="● LOCAL" Foreground="#FF9D91B5" FontSize="8" FontWeight="Bold" VerticalAlignment="Center"/>
+                    <Border Grid.Column="2" Background="#FF223329" CornerRadius="5" Padding="7,4" VerticalAlignment="Center">
+                        <TextBlock Text="LOCAL" Foreground="#FFB9F0C5" FontSize="8" FontWeight="Bold"/>
+                    </Border>
                 </Grid>
             </Border>
 
             <TabControl Grid.Row="2" Background="Transparent" BorderThickness="0">
-                <TabItem Header="Overview">
-                    <StackPanel Margin="2,12,2,4">
-                        <TextBlock Text="Welcome back" Foreground="#FFF5F1FA" FontSize="17" FontWeight="SemiBold"/>
-                        <TextBlock Text="A lightweight desktop companion for your Roblox window." Foreground="#FF9296A7" FontSize="10" Margin="0,3,0,13"/>
-                        <Border Background="#FF171923" BorderBrush="#FF292D3A" BorderThickness="1" CornerRadius="8" Padding="12">
+                <TabItem Header="HOME">
+                    <StackPanel Margin="2,13,2,4">
+                        <TextBlock Text="Dashboard" Foreground="#FFF0F5F0" FontSize="18" FontWeight="SemiBold"/>
+                        <TextBlock Text="Your lightweight Roblox desktop companion." Style="{StaticResource Hint}" Margin="0,3,0,14"/>
+                        <Border Background="#FF171F19" BorderBrush="#FF2D3B31" BorderThickness="1" CornerRadius="9" Padding="13">
                             <StackPanel>
-                                <TextBlock Text="WINDOW STATUS" Foreground="#FFBFA3F2" FontSize="9" FontWeight="Bold"/>
-                                <TextBlock Text="Overlay tracking" Foreground="#FFEDE8F5" FontSize="12" FontWeight="SemiBold" Margin="0,5,0,2"/>
-                                <TextBlock Text="The panel follows the active Roblox window and hides when another app is focused." Style="{StaticResource Hint}"/>
+                                <TextBlock Text="SESSION STATUS" Foreground="#FF9BE3B0" FontSize="9" FontWeight="Bold"/>
+                                <TextBlock Text="Window tracking" Foreground="#FFE7EFE8" FontSize="13" FontWeight="SemiBold" Margin="0,7,0,3"/>
+                                <TextBlock Text="The overlay follows the active Roblox Player window and hides when another application is focused." Style="{StaticResource Hint}"/>
+                                <Border Background="#FF26382B" CornerRadius="5" Padding="8" Margin="0,12,0,0">
+                                    <TextBlock Text="RIGHT SHIFT   ·   SHOW / HIDE OVERLAY" Foreground="#FFB9F0C5" FontSize="8" FontWeight="Bold"/>
+                                </Border>
                             </StackPanel>
                         </Border>
-                        <Border Background="#FF171923" BorderBrush="#FF292D3A" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,10,0,0">
+                        <Border Background="#FF171F19" BorderBrush="#FF2D3B31" BorderThickness="1" CornerRadius="9" Padding="13" Margin="0,11,0,0">
                             <StackPanel>
-                                <TextBlock Text="QUICK SETTINGS" Style="{StaticResource SectionTitle}"/>
-                                <CheckBox x:Name="TopmostToggle" Content="Keep overlay above Roblox" IsChecked="True"
-                                          Checked="Topmost_Changed" Unchecked="Topmost_Changed" Margin="0,8,0,0"/>
-                                <TextBlock Text="Right Shift  ·  Toggle overlay visibility" Style="{StaticResource Hint}" Margin="0,3,0,0"/>
+                                <TextBlock Text="QUICK CONTROLS" Style="{StaticResource SectionTitle}"/>
+                                <CheckBox x:Name="TopmostToggle" Content="Keep overlay above Roblox" IsChecked="True" Checked="Topmost_Changed" Unchecked="Topmost_Changed" Margin="0,10,0,0"/>
+                                <TextBlock Text="You can also drag the panel by its top bar." Style="{StaticResource Hint}" Margin="0,2,0,0"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Background="#FF17231B" BorderBrush="#FF304B38" BorderThickness="1" CornerRadius="9" Padding="12" Margin="0,11,0,0">
+                            <StackPanel Orientation="Horizontal">
+                                <Ellipse Width="6" Height="6" Fill="#FF9BE3B0" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="Companion mode enabled" Foreground="#FFB9F0C5" FontSize="10" FontWeight="SemiBold"/>
                             </StackPanel>
                         </Border>
                     </StackPanel>
                 </TabItem>
-                <TabItem Header="ESP Demo">
-                    <StackPanel Margin="2,12,2,4">
+
+                <TabItem Header="ESP PREVIEW">
+                    <StackPanel Margin="2,13,2,4">
                         <Grid>
                             <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                             <StackPanel>
-                                <TextBlock Text="ESP Preview" Foreground="#FFF5F1FA" FontSize="15" FontWeight="SemiBold"/>
-                                <TextBlock Text="Visual settings for the built-in dummy-target preview." Style="{StaticResource Hint}" Margin="0,3,0,0"/>
+                                <TextBlock Text="ESP Preview" Foreground="#FFF0F5F0" FontSize="16" FontWeight="SemiBold"/>
+                                <TextBlock Text="Sample overlay visualization." Style="{StaticResource Hint}" Margin="0,3,0,0"/>
                             </StackPanel>
-                            <Border Grid.Column="1" Background="#FF292438" CornerRadius="5" Padding="7,4" VerticalAlignment="Center">
-                                <TextBlock Text="DEMO ONLY" Foreground="#FFD4B9FF" FontSize="8" FontWeight="Bold"/>
+                            <Border Grid.Column="1" Background="#FF24352A" CornerRadius="5" Padding="7,4" VerticalAlignment="Center">
+                                <TextBlock Text="DEMO" Foreground="#FFB9F0C5" FontSize="8" FontWeight="Bold"/>
                             </Border>
                         </Grid>
-                        <Border Background="#FF11131B" BorderBrush="#FF292D3A" BorderThickness="1" CornerRadius="8" Height="150" Margin="0,12,0,10" Padding="10">
+                        <Border Background="#FF0D120F" BorderBrush="#FF2D3B31" BorderThickness="1" CornerRadius="9" Height="190" Margin="0,13,0,11" Padding="11">
                             <Grid>
-                                <TextBlock Text="SIMULATED TARGET VIEW" Foreground="#FF74798B" FontSize="8" FontWeight="Bold" HorizontalAlignment="Left" VerticalAlignment="Top"/>
-                                <Border Width="48" Height="79" BorderBrush="#FFB68CFF" BorderThickness="1.4" CornerRadius="2" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="-75,10,0,0">
-                                    <StackPanel VerticalAlignment="Bottom" Margin="3">
-                                        <TextBlock Text="Dummy A" Foreground="#FFE9DFFF" FontSize="8" HorizontalAlignment="Center"/>
-                                        <TextBlock Text="12 studs" Foreground="#FFBCA8E0" FontSize="7" HorizontalAlignment="Center"/>
+                                <TextBlock Text="SIMULATED VIEW  /  NO LIVE GAME DATA" Foreground="#FF718076" FontSize="8" FontWeight="Bold" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                                <Border Width="67" Height="105" BorderBrush="#FF9BE3B0" BorderThickness="1.3" CornerRadius="3" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="-92,12,0,0">
+                                    <StackPanel VerticalAlignment="Bottom" Background="#CC17231B" Margin="2" >
+                                        <TextBlock Text="Dummy A" Foreground="#FFDDF2E1" FontSize="9" HorizontalAlignment="Center"/>
+                                        <TextBlock Text="12 studs" Foreground="#FF9BE3B0" FontSize="8" HorizontalAlignment="Center"/>
                                     </StackPanel>
                                 </Border>
-                                <Border Width="48" Height="79" BorderBrush="#FF78D7B5" BorderThickness="1.4" CornerRadius="2" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="75,10,0,0">
-                                    <StackPanel VerticalAlignment="Bottom" Margin="3">
-                                        <TextBlock Text="Dummy B" Foreground="#FFD8F6EC" FontSize="8" HorizontalAlignment="Center"/>
-                                        <TextBlock Text="26 studs" Foreground="#FFA9DCCB" FontSize="7" HorizontalAlignment="Center"/>
+                                <Border Width="67" Height="105" BorderBrush="#FF77CDA0" BorderThickness="1.3" CornerRadius="3" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="92,12,0,0">
+                                    <StackPanel VerticalAlignment="Bottom" Background="#CC17231B" Margin="2">
+                                        <TextBlock Text="Dummy B" Foreground="#FFDDF2E1" FontSize="9" HorizontalAlignment="Center"/>
+                                        <TextBlock Text="26 studs" Foreground="#FF9BE3B0" FontSize="8" HorizontalAlignment="Center"/>
                                     </StackPanel>
                                 </Border>
                             </Grid>
                         </Border>
-                        <Border Background="#FF171923" BorderBrush="#FF292D3A" BorderThickness="1" CornerRadius="8" Padding="11">
+                        <Border Background="#FF171F19" BorderBrush="#FF2D3B31" BorderThickness="1" CornerRadius="9" Padding="12">
                             <StackPanel>
-                                <TextBlock Text="DISPLAY OPTIONS" Style="{StaticResource SectionTitle}"/>
-                                <CheckBox Content="Show bounding boxes" IsChecked="True"/>
-                                <CheckBox Content="Show dummy names" IsChecked="True"/>
-                                <CheckBox Content="Show simulated distance" IsChecked="True"/>
-                                <TextBlock Text="These options affect only the preview above. No live players or game data are accessed." Style="{StaticResource Hint}" Margin="0,4,0,0"/>
+                                <TextBlock Text="PREVIEW OPTIONS" Style="{StaticResource SectionTitle}"/>
+                                <CheckBox Content="Bounding boxes" IsChecked="True"/>
+                                <CheckBox Content="Dummy names" IsChecked="True"/>
+                                <CheckBox Content="Simulated distance" IsChecked="True"/>
+                                <TextBlock Text="These visual options are for the sample preview only. This app does not read live players or game memory." Style="{StaticResource Hint}" Margin="0,4,0,0"/>
                             </StackPanel>
                         </Border>
                     </StackPanel>
                 </TabItem>
-                <TabItem Header="Settings">
-                    <StackPanel Margin="2,12,2,4">
-                        <TextBlock Text="Appearance &amp; controls" Foreground="#FFF5F1FA" FontSize="15" FontWeight="SemiBold"/>
-                        <TextBlock Text="Small adjustments for your desktop overlay." Style="{StaticResource Hint}" Margin="0,3,0,12"/>
-                        <Border Background="#FF171923" BorderBrush="#FF292D3A" BorderThickness="1" CornerRadius="8" Padding="11">
+
+                <TabItem Header="SETTINGS">
+                    <StackPanel Margin="2,13,2,4">
+                        <TextBlock Text="Settings" Foreground="#FFF0F5F0" FontSize="18" FontWeight="SemiBold"/>
+                        <TextBlock Text="Adjust the desktop companion." Style="{StaticResource Hint}" Margin="0,3,0,14"/>
+                        <Border Background="#FF171F19" BorderBrush="#FF2D3B31" BorderThickness="1" CornerRadius="9" Padding="13">
                             <StackPanel>
                                 <TextBlock Text="WINDOW" Style="{StaticResource SectionTitle}"/>
-                                <CheckBox Content="Keep overlay above Roblox" IsChecked="{Binding IsChecked, ElementName=TopmostToggle, Mode=TwoWay}"/>
-                                <TextBlock Text="Hotkey" Foreground="#FF9296A7" FontSize="9" Margin="0,8,0,3"/>
-                                <Border Background="#FF10121A" CornerRadius="5" Padding="8">
-                                    <TextBlock Text="RIGHT SHIFT" Foreground="#FFD4B9FF" FontSize="10" FontWeight="Bold"/>
+                                <CheckBox Content="Keep overlay above Roblox" IsChecked="{Binding IsChecked, ElementName=TopmostToggle, Mode=TwoWay}" Margin="0,10,0,8"/>
+                                <TextBlock Text="VISIBILITY HOTKEY" Foreground="#FF8D9A90" FontSize="8" FontWeight="Bold" Margin="0,7,0,5"/>
+                                <Border Background="#FF0F1511" BorderBrush="#FF304034" BorderThickness="1" CornerRadius="6" Padding="9">
+                                    <TextBlock Text="RIGHT SHIFT" Foreground="#FFB9F0C5" FontSize="10" FontWeight="Bold"/>
                                 </Border>
                             </StackPanel>
                         </Border>
-                        <Border Background="#FF171923" BorderBrush="#FF292D3A" BorderThickness="1" CornerRadius="8" Padding="11" Margin="0,10,0,0">
+                        <Border Background="#FF171F19" BorderBrush="#FF2D3B31" BorderThickness="1" CornerRadius="9" Padding="13" Margin="0,11,0,0">
                             <StackPanel>
-                                <TextBlock Text="ABOUT" Style="{StaticResource SectionTitle}"/>
-                                <TextBlock Text="uhq Hub External  ·  Preview build" Foreground="#FFE5E0EC" FontSize="10" Margin="0,7,0,3"/>
-                                <TextBlock Text="No injection, executor, memory reading, or live ESP. Designed as a window companion and UI demo." Style="{StaticResource Hint}"/>
+                                <TextBlock Text="ABOUT THIS BUILD" Style="{StaticResource SectionTitle}"/>
+                                <TextBlock Text="uhq Hub External  ·  Desktop companion" Foreground="#FFDCE8DE" FontSize="10" Margin="0,8,0,4"/>
+                                <TextBlock Text="Window detection and overlay positioning only. No injection, executor integration, memory reading, or live ESP." Style="{StaticResource Hint}"/>
                             </StackPanel>
                         </Border>
                     </StackPanel>
@@ -206,7 +213,10 @@
 
             <Grid Grid.Row="3" Margin="0,12,0,0">
                 <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                <TextBlock Text="uhq Hub  •  desktop companion" Foreground="#FF777B8D" FontSize="9" VerticalAlignment="Center"/>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Ellipse Width="5" Height="5" Fill="#FF9BE3B0" Margin="0,0,7,0"/>
+                    <TextBlock Text="uhq hub  /  beta companion build" Foreground="#FF829087" FontSize="9"/>
+                </StackPanel>
                 <Button Grid.Column="1" Content="Hide overlay" Style="{StaticResource ActionButton}" Click="Hide_Click"/>
             </Grid>
         </Grid>
