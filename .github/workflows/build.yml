@@ -1,0 +1,28 @@
+name: Build uhq Hub Demo
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Build application
+        run: dotnet publish uhqHubDemo.csproj -c Release -r win-x64 --self-contained true -o publish
+
+      - name: Upload Windows application
+        uses: actions/upload-artifact@v4
+        with:
+          name: uhq-Hub-Demo-Windows
+          path: publish/
