@@ -181,7 +181,7 @@
                 </TabItem>
                 <TabItem Header="Settings">
                     <StackPanel Margin="2,12,2,4">
-                        <TextBlock Text="Appearance & controls" Foreground="#FFF5F1FA" FontSize="15" FontWeight="SemiBold"/>
+                        <TextBlock Text="Appearance &amp; controls" Foreground="#FFF5F1FA" FontSize="15" FontWeight="SemiBold"/>
                         <TextBlock Text="Small adjustments for your desktop overlay." Style="{StaticResource Hint}" Margin="0,3,0,12"/>
                         <Border Background="#FF171923" BorderBrush="#FF292D3A" BorderThickness="1" CornerRadius="8" Padding="11">
                             <StackPanel>
