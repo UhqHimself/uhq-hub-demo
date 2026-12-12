@@ -98,7 +98,7 @@ public partial class MainWindow : Window
         if (!IsVisible)
             Show();
 
-        if (Math.Abs(Left - newLeft) > 2 || Math.Abs(Top - newTop) > 2)
+        if (double.IsNaN(Left) || double.IsNaN(Top) || Math.Abs(Left - newLeft) > 2 || Math.Abs(Top - newTop) > 2)
         {
             Left = newLeft;
             Top = newTop;
